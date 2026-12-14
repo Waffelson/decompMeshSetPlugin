@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MeshSetPlugin</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Page Remove="themes\generic.xaml" />
+    <Page Include="themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/generic.xaml" />
+    <Resource Remove="images\compositemeshfiletype.png" />
+    <Resource Remove="images\rigidmeshfiletype.png" />
+    <Resource Remove="images\skinnedmeshfiletype.png" />
+    <Resource Include="images\compositemeshfiletype.png" LogicalName="images/compositemeshfiletype.png" />
+    <Resource Include="images\rigidmeshfiletype.png" LogicalName="images/rigidmeshfiletype.png" />
+    <Resource Include="images\skinnedmeshfiletype.png" LogicalName="images/skinnedmeshfiletype.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="FrostyCore" />
+    <Reference Include="FrostySdk" />
+    <Reference Include="SharpDX.Direct3D11" />
+    <Reference Include="System.Core" />
+    <Reference Include="SharpDX.Mathematics" />
+    <Reference Include="SharpDX" />
+    <Reference Include="FrostyControls" />
+    <Reference Include="SharpDX.DXGI" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="FrostyHash" />
+  </ItemGroup>
+</Project>

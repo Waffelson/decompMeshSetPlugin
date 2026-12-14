@@ -1,0 +1,314 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:MeshSetPlugin" xmlns:core="clr-namespace:Frosty.Core.Controls;assembly=FrostyCore" xmlns:ctrl="clr-namespace:Frosty.Controls;assembly=FrostyControls" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:editors="clr-namespace:MeshSetPlugin.Editors" xmlns:conv="clr-namespace:Frosty.Core.Converters;assembly=FrostyCore" xmlns:fdev="FrostyDeveloper">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/FrostyControls;component/Themes/Generic.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <Path x:Key="RemoveButtonIcon" Data="M2.9879313,0.07751471 L1.7192748,1.3461711 L0.45113524,0.07803148 L0.07803141,0.4511353 L1.346171,1.7192749 L0.07751465,2.9879314 L0.45165202,3.3620686 L1.7203084,2.0934123 L2.988448,3.3615519 L3.3615518,2.9884481 L2.0934122,1.7203085 L3.3620685,0.45165208" />
+  <Style x:Key="{x:Type editors:FrostySkeletonControl}" TargetType="{x:Type editors:FrostySkeletonControl}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type editors:FrostySkeletonControl}">
+          <FrameworkTemplate.Resources>
+            <ResourceDictionary>
+              <conv:StringToBitmapSourceConverter x:Key="StringToBitmapSourceConverter" />
+            </ResourceDictionary>
+          </FrameworkTemplate.Resources>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Name="buttonColumn" Width="Auto" MaxWidth="36" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Name="refValueStackPanel" Orientation="Horizontal">
+              <Image Width="12" Height="12" Margin="0,0,4,0" Source="{Binding Path=SelectedItem.Type, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource StringToBitmapSourceConverter}}" />
+              <TextBlock VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding Path=SelectedItem.Filename, RelativeSource={RelativeSource TemplatedParent}}" />
+              <TextBlock Name="refValuePath" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="4 0 0 0" Opacity="0.5" Text="{Binding Path=SelectedItem.Path, StringFormat=({0}), RelativeSource={RelativeSource TemplatedParent}}" />
+            </StackPanel>
+            <TextBlock Name="refNoValue" Text="No skeleton selected" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
+            <ComboBox Name="PART_Popup" Grid.Column="0" Grid.ColumnSpan="2">
+              <Control.Template>
+                <ControlTemplate TargetType="{x:Type ComboBox}">
+                  <Grid>
+                    <Popup Name="PART_PopupMenu" AllowsTransparency="true" Grid.ColumnSpan="2" Margin="1" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" Placement="Bottom" Focusable="False" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                      <Border Name="dropDownBorder" Background="{StaticResource ControlBackground}" Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Grid Height="330">
+                          <Border BorderThickness="2" Background="{StaticResource WindowBackground}" BorderBrush="{StaticResource ControlBackground}">
+                            <core:FrostyDataExplorer Name="PART_DataExplorer" ToolbarVisible="False" FrameworkElement.Margin="0 2 0 0" InitialHeight="2*" />
+                          </Border>
+                        </Grid>
+                      </Border>
+                    </Popup>
+                  </Grid>
+                </ControlTemplate>
+              </Control.Template>
+            </ComboBox>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+              <Button Name="PART_MoreOptionsButton" Width="17" Margin="0 1 0 1" ToolTip="Show more options">
+                <ContentControl.Content>
+                  <Image Source="/FrostyEditor;component/Images/More.png" Width="14" />
+                </ContentControl.Content>
+              </Button>
+              <Button Name="PART_ClearButton" Width="17" Margin="1" ToolTip="Clear skeleton">
+                <ContentControl.Content>
+                  <Path Width="10" Height="10" Fill="#f7f7f7" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" Data="{Binding Path=Data, Source={StaticResource RemoveButtonIcon}}" />
+                </ContentControl.Content>
+              </Button>
+            </StackPanel>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="editors:FrostySkeletonControl.SelectedItem" Value="{x:Null}">
+              <Setter TargetName="refNoValue" Property="Visibility" Value="Visible" />
+              <Setter TargetName="refValueStackPanel" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="{x:Type local:FrostyMeshSetEditor}" TargetType="{x:Type local:FrostyMeshSetEditor}">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type local:FrostyMeshSetEditor}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="3*" />
+              <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <ctrl:FrostyDockablePanel Grid.Row="1" Grid.Column="0" TitleBarVisible="False" FrameworkElement.Margin="0">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Margin="1">
+                  <DockPanel>
+                    <Border Margin="0" Background="{StaticResource ControlBackground}">
+                      <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="6,0,6,0">
+                        <ToggleButton Width="22" Height="22" Margin="0" ToolTip="Toggle ground" IsChecked="{Binding Path=GroundVisible}" DataContext="{Binding Path=Screen, ElementName=PART_Renderer}">
+                          <ContentControl.Content>
+                            <Image Grid.Column="0" Width="14" Source="/FrostyEditor;component/Images/Skybox.png" />
+                          </ContentControl.Content>
+                        </ToggleButton>
+                        <ToggleButton Width="22" Height="22" Margin="2,0,0,0" ToolTip="Toggle grid" IsChecked="{Binding Path=GridVisible}" DataContext="{Binding Path=Screen, ElementName=PART_Renderer}">
+                          <ContentControl.Content>
+                            <Image Grid.Column="0" Width="14" Source="/FrostyEditor;component/Images/Grid.png" />
+                          </ContentControl.Content>
+                        </ToggleButton>
+                      </StackPanel>
+                    </Border>
+                    <Border Margin="1,0,0,0" Background="{StaticResource ControlBackground}">
+                      <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="6,0,6,0">
+                        <TextBlock Text="Lod:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{StaticResource FontColor}" />
+                        <ComboBox Name="PART_LodComboBox" Height="22" Width="75" Padding="4,2,4,2" />
+                      </StackPanel>
+                    </Border>
+                    <Border Margin="1,0,0,0" Background="{StaticResource ControlBackground}">
+                      <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="6,0,6,0">
+                        <TextBlock Text="View Mode:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{StaticResource FontColor}" />
+                        <ComboBox Name="PART_RenderModeComboBox" Height="22" Width="115" Padding="4,2,4,2">
+                          <ComboBoxItem Content="Default Lit" IsSelected="True" />
+                          <ComboBoxItem Content="Wireframe" />
+                          <ComboBoxItem Content="BaseColor" />
+                          <ComboBoxItem Content="SpecularColor" />
+                          <ComboBoxItem Content="Normals" />
+                          <ComboBoxItem Content="MaterialAO" />
+                          <ComboBoxItem Content="Smoothness" />
+                          <ComboBoxItem Content="Metallic" />
+                          <ComboBoxItem Content="Reflectance" />
+                        </ComboBox>
+                      </StackPanel>
+                    </Border>
+                    <Border Margin="1,0,0,0" Background="{StaticResource ControlBackground}">
+                      <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="6,0,6,0">
+                        <Button Name="PART_ExtractMaterialInfoButton" ToolTip="Export current material info" Height="22" Content="Extract Materials" />
+                      </StackPanel>
+                    </Border>
+                    <Border Margin="1,0,0,0" Background="{StaticResource ControlBackground}">
+                      <Button Name="PART_RenderDocButton" ToolTip="Captures the next frame and launches the RenderDoc UI" Margin="0,0,6,0" HorizontalAlignment="Right" Padding="0">
+                        <ContentControl.Content>
+                          <Grid>
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="22" />
+                            </Grid.ColumnDefinitions>
+                            <Image Grid.Column="0" Width="22" Height="22" Source="/FrostyEditor;component/Images/RenderDoc.png" />
+                          </Grid>
+                        </ContentControl.Content>
+                      </Button>
+                    </Border>
+                  </DockPanel>
+                </Border>
+                <core:FrostyViewport Name="PART_Renderer" Grid.Row="1" />
+              </Grid>
+            </ctrl:FrostyDockablePanel>
+            <GridSplitter Background="#00FFFFFF" VerticalAlignment="Stretch" Width="3" ResizeDirection="Columns" />
+            <Border Grid.Column="1" Background="{StaticResource ControlBackground}">
+              <Grid Margin="2" Background="{StaticResource ListBackground}">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="33" />
+                  <RowDefinition Height="3*" />
+                </Grid.RowDefinitions>
+                <ctrl:FrostyTabControl Name="PART_MeshTabControl" Control.Foreground="{StaticResource FontColor}">
+                  <FrameworkElement.Style>
+                    <Style TargetType="{x:Type ctrl:FrostyTabControl}">
+                      <Setter Property="Control.Template">
+                        <Setter.Value>
+                          <ControlTemplate TargetType="{x:Type ctrl:FrostyTabControl}">
+                            <Grid Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true" KeyboardNavigation.TabNavigation="Local">
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Name="ColumnDefinition0" />
+                                <ColumnDefinition Name="ColumnDefinition1" Width="0" />
+                              </Grid.ColumnDefinitions>
+                              <Grid.RowDefinitions>
+                                <RowDefinition Name="RowDefinition0" Height="Auto" />
+                                <RowDefinition Name="RowDefinition1" Height="*" />
+                              </Grid.RowDefinitions>
+                              <StackPanel>
+                                <StackPanel Name="DockableBar" Height="13">
+                                  <Border Background="#232323" Height="11" />
+                                  <Border Background="#1a1a1a" Height="1" />
+                                  <Border Background="#2f2f2f" Height="1" />
+                                </StackPanel>
+                                <Grid>
+                                  <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="14" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                  </Grid.ColumnDefinitions>
+                                  <Grid Width="14" Height="20">
+                                    <Border Background="#292929" />
+                                    <Path Name="dockingDeco" Height="20" Width="14" Fill="#454545" Margin="0,0,0,0" RenderTransformOrigin="0.5,0.5" Data="{Binding Path=Data, Source={StaticResource DockingDeco}}">
+                                      <UIElement.RenderTransform>
+                                        <TransformGroup>
+                                          <ScaleTransform />
+                                          <SkewTransform />
+                                          <RotateTransform />
+                                          <TranslateTransform Y="-1" />
+                                        </TransformGroup>
+                                      </UIElement.RenderTransform>
+                                    </Path>
+                                  </Grid>
+                                  <ScrollViewer Name="PART_ScrollViewer" Grid.Column="1" IsTabStop="False" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Hidden" BorderThickness="0" Padding="0" Margin="0,0,0,-1">
+                                    <TabPanel Name="headerPanel" Background="#00FFFFFF" Grid.Column="0" IsItemsHost="true" Margin="-1,0,0,0" Grid.Row="0" KeyboardNavigation.TabIndex="1" ZIndex="1" />
+                                  </ScrollViewer>
+                                  <Border Grid.Column="2">
+                                    <RepeatButton Name="PART_ScrollLeft" Content="&lt;" Width="21">
+                                      <Control.Template>
+                                        <ControlTemplate TargetType="{x:Type RepeatButton}">
+                                          <Border Background="{StaticResource ScrollbarBackground}">
+                                            <Border Name="border" Margin="1" Background="{StaticResource ControlBackground}">
+                                              <Polygon Points="0,0 3.5,3.5 3.5,-3.5" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="7,10,0,0" Stroke="{StaticResource ButtonImage}" Fill="{StaticResource ButtonImage}" />
+                                            </Border>
+                                          </Border>
+                                          <ControlTemplate.Triggers>
+                                            <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                              <Setter TargetName="border" Property="Border.Background" Value="{StaticResource ControlHighlight}" />
+                                            </Trigger>
+                                            <Trigger Property="ButtonBase.IsPressed" Value="True">
+                                              <Setter TargetName="border" Property="Border.Background" Value="{StaticResource ControlPressed}" />
+                                            </Trigger>
+                                          </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                      </Control.Template>
+                                    </RepeatButton>
+                                  </Border>
+                                  <Border Grid.Column="3">
+                                    <RepeatButton Name="PART_ScrollRight" Content="&gt;" Width="21">
+                                      <Control.Template>
+                                        <ControlTemplate TargetType="{x:Type RepeatButton}">
+                                          <Border Background="{StaticResource ScrollbarBackground}">
+                                            <Border Name="border" Margin="1" Background="{StaticResource ControlBackground}">
+                                              <Polygon Points="0,0 -3.5,3.5 -3.5,-3.5" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="12,10,0,0" Stroke="{StaticResource ButtonImage}" Fill="{StaticResource ButtonImage}" />
+                                            </Border>
+                                          </Border>
+                                          <ControlTemplate.Triggers>
+                                            <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                              <Setter TargetName="border" Property="Border.Background" Value="{StaticResource ControlHighlight}" />
+                                            </Trigger>
+                                            <Trigger Property="ButtonBase.IsPressed" Value="True">
+                                              <Setter TargetName="border" Property="Border.Background" Value="{StaticResource ControlPressed}" />
+                                            </Trigger>
+                                          </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                      </Control.Template>
+                                    </RepeatButton>
+                                  </Border>
+                                </Grid>
+                              </StackPanel>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                              <Trigger Property="TabControl.TabStripPlacement" Value="Bottom">
+                                <Setter TargetName="headerPanel" Property="Grid.Row" Value="1" />
+                                <Setter TargetName="RowDefinition0" Property="RowDefinition.Height" Value="*" />
+                                <Setter TargetName="RowDefinition1" Property="RowDefinition.Height" Value="Auto" />
+                                <Setter TargetName="headerPanel" Property="FrameworkElement.Margin" Value="2,0,2,2" />
+                              </Trigger>
+                              <Trigger Property="TabControl.TabStripPlacement" Value="Left">
+                                <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
+                                <Setter TargetName="headerPanel" Property="Grid.Column" Value="0" />
+                                <Setter TargetName="ColumnDefinition0" Property="ColumnDefinition.Width" Value="Auto" />
+                                <Setter TargetName="ColumnDefinition1" Property="ColumnDefinition.Width" Value="*" />
+                                <Setter TargetName="RowDefinition0" Property="RowDefinition.Height" Value="*" />
+                                <Setter TargetName="RowDefinition1" Property="RowDefinition.Height" Value="0" />
+                                <Setter TargetName="headerPanel" Property="FrameworkElement.Margin" Value="2,2,0,2" />
+                              </Trigger>
+                              <Trigger Property="TabControl.TabStripPlacement" Value="Right">
+                                <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
+                                <Setter TargetName="headerPanel" Property="Grid.Column" Value="1" />
+                                <Setter TargetName="ColumnDefinition0" Property="ColumnDefinition.Width" Value="*" />
+                                <Setter TargetName="ColumnDefinition1" Property="ColumnDefinition.Width" Value="Auto" />
+                                <Setter TargetName="RowDefinition0" Property="RowDefinition.Height" Value="*" />
+                                <Setter TargetName="RowDefinition1" Property="RowDefinition.Height" Value="0" />
+                                <Setter TargetName="headerPanel" Property="FrameworkElement.Margin" Value="0,2,2,2" />
+                              </Trigger>
+                              <Trigger Property="UIElement.IsEnabled" Value="false">
+                                <Setter TargetName="templateRoot" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" Property="TextElement.Foreground" />
+                              </Trigger>
+                            </ControlTemplate.Triggers>
+                          </ControlTemplate>
+                        </Setter.Value>
+                      </Setter>
+                    </Style>
+                  </FrameworkElement.Style>
+                  <ctrl:FrostyTabItem Icon="/FrostyEditor;component/Images/Properties.png" HeaderedContentControl.Header="Properties" CloseButtonVisible="False">
+                    <ctrl:FrostyDockablePanel TitleBarVisible="False" Title="Properties" BorderVisible="False">
+                      <core:FrostyPropertyGrid Name="PART_AssetPropertyGrid" Grid.Row="1" Asset="{Binding Asset, RelativeSource={RelativeSource TemplatedParent}}" Modified="{Binding AssetModified, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    </ctrl:FrostyDockablePanel>
+                  </ctrl:FrostyTabItem>
+                  <ctrl:FrostyTabItem HeaderedContentControl.Header="Variations" CloseButtonVisible="False">
+                    <ctrl:FrostyDockablePanel TitleBarVisible="False" Grid.Row="0" Title="Variation Details" BorderVisible="False">
+                      <Grid>
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="24" />
+                          <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Border BorderThickness="0,2,0,0" BorderBrush="{StaticResource ControlBackground}">
+                          <ComboBox Name="PART_VariationComboBox" Padding="4,2,4,2" Margin="1" DisplayMemberPath="Name" />
+                        </Border>
+                        <core:FrostyPropertyGrid Name="PART_Details" Grid.Row="1" ClassViewVisible="True" />
+                      </Grid>
+                    </ctrl:FrostyDockablePanel>
+                  </ctrl:FrostyTabItem>
+                  <ctrl:FrostyTabItem HeaderedContentControl.Header="Mesh" CloseButtonVisible="False">
+                    <ctrl:FrostyDockablePanel TitleBarVisible="False" Grid.Row="0" Title="Mesh Settings" BorderVisible="False">
+                      <Grid>
+                        <core:FrostyPropertyGrid Name="PART_MeshSettings" ClassViewVisible="True" />
+                      </Grid>
+                    </ctrl:FrostyDockablePanel>
+                  </ctrl:FrostyTabItem>
+                  <ctrl:FrostyTabItem HeaderedContentControl.Header="Scene" CloseButtonVisible="False">
+                    <ctrl:FrostyDockablePanel TitleBarVisible="False" Grid.Row="0" Title="Scene Settings" BorderVisible="False">
+                      <Grid>
+                        <core:FrostyPropertyGrid Name="PART_PreviewSettings" ClassViewVisible="True" />
+                      </Grid>
+                    </ctrl:FrostyDockablePanel>
+                  </ctrl:FrostyTabItem>
+                </ctrl:FrostyTabControl>
+                <ctrl:FrostyDetachedTabControl Name="PART_MeshTabContent" Grid.Row="1" Control.Foreground="{StaticResource FontColor}" />
+              </Grid>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

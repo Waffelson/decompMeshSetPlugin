@@ -1,0 +1,72 @@
+using System.Collections.Generic;
+using System.IO;
+using Frosty.Hash;
+using FrostySdk.IO;
+
+namespace MeshSetPlugin.Resources;
+
+public class ShaderPersistentParamDbBlock : ShaderBlockResource
+{
+	public List<ParameterEntry> Parameters = new List<ParameterEntry>();
+
+	public override void Read(NativeReader reader, List<ShaderBlockResource> shaderBlockEntries)
+	{
+		base.Read(reader, shaderBlockEntries);
+		long position = reader.ReadLong((Endian)0);
+		long num = reader.ReadLong((Endian)0);
+		reader.Position = position;
+		int num2 = reader.ReadInt((Endian)0);
+		for (int i = 0; i < num2; i++)
+		{
+			Parameters.Add(new ParameterEntry(reader));
+		}
+	}
+
+	public object GetParameterValue(string name)
+	{
+		object result = null;
+		uint num = (uint)Fnv1.HashString(name.ToLower());
+		foreach (ParameterEntry parameter in Parameters)
+		{
+			if (parameter.NameHash == num)
+			{
+				result = parameter.GetValue();
+				break;
+			}
+		}
+		return result;
+	}
+
+	public void SetParameterValue(string name, object value)
+	{
+		if (string.IsNullOrEmpty(name))
+		{
+			return;
+		}
+		uint num = (uint)Fnv1.HashString(name.ToLower());
+		foreach (ParameterEntry parameter in Parameters)
+		{
+			if (parameter.NameHash == num)
+			{
+				parameter.SetValue(value);
+				return;
+			}
+		}
+		Parameters.Add(new ParameterEntry(name, value));
+	}
+
+	internal override void Save(NativeWriter writer, List<int> relocTable, out long startOffset)
+	{
+		long position = writer.Position;
+		((BinaryWriter)(object)writer).Write(Parameters.Count);
+		foreach (ParameterEntry parameter in Parameters)
+		{
+			((BinaryWriter)(object)writer).Write(parameter.ToBytes());
+		}
+		long value = writer.Position - position;
+		writer.WritePadding((byte)8);
+		base.Save(writer, relocTable, out startOffset);
+		((BinaryWriter)(object)writer).Write(position);
+		((BinaryWriter)(object)writer).Write(value);
+	}
+}
